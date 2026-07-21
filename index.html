@@ -1,49 +1,243 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<title>Untitled</title>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-<meta name="generator" content="CoolUtils HTML exporter" />
-<style type="text/css">
-<!--
-body { color: #000000; background-color: #FFFFFF; }
-.python1-classname { color: #000080; font-weight: bold; }
-.python1-comment { color: #808080; font-style: italic; }
-.python1-commentedcode { color: #C0C0C0; font-style: italic; }
-.python1-documentation { color: #CC00FF; }
-.python1-float { color: #008080; }
-.python1-functionname { color: #008080; font-weight: bold; }
-.python1-hexadecimal { color: #008080; }
-.python1-identifier { color: #000000; }
-.python1-matchingbrace { color: #0000FF; font-weight: bold; }
-.python1-multi-linestring { color: #808000; }
-.python1-nonreservedkeyword { color: #000080; }
-.python1-number { color: #008080; }
-.python1-octal { color: #008080; }
-.python1-reservedword { font-weight: bold; }
-.python1-space { color: #C0C0C0; }
-.python1-string { color: #808000; }
-.python1-symbol { color: #800000; }
-.python1-syntaxerror { color: #FF0000; }
-.python1-systemfunctionsandvariables { font-weight: bold; }
-.python1-unbalancedbrace { color: #FFFF00; }
--->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interpolation Search vs Binary Search</title>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        background:#f4f4f4;
+        padding:30px;
+    }
+
+    .container{
+        max-width:1000px;
+        margin:auto;
+        background:white;
+        padding:20px;
+        border-radius:10px;
+        box-shadow:0 0 10px rgba(0,0,0,0.2);
+    }
+
+    h1{
+        text-align:center;
+        color:#333;
+    }
+
+    button{
+        padding:10px 20px;
+        background:#007BFF;
+        color:white;
+        border:none;
+        border-radius:5px;
+        cursor:pointer;
+        margin:10px 0;
+    }
+
+    button:hover{
+        background:#0056b3;
+    }
+
+    pre{
+        background:#eee;
+        padding:15px;
+        border-radius:5px;
+        overflow:auto;
+    }
+
+    table{
+        width:100%;
+        border-collapse:collapse;
+        margin-top:20px;
+    }
+
+    table,th,td{
+        border:1px solid #ccc;
+    }
+
+    th{
+        background:#007BFF;
+        color:white;
+    }
+
+    th,td{
+        padding:10px;
+        text-align:center;
+    }
 </style>
+
 </head>
 <body>
-<!--StartFragment--><pre><code><span class="python1-reservedword">def</span><span class="python1-space"> </span><span class="python1-functionname">linear_search</span><span class="python1-symbol">(</span><span class="python1-identifier">arr</span><span class="python1-symbol">,</span><span class="python1-space"> </span><span class="python1-identifier">target</span><span class="python1-symbol">):
-</span><span class="python1-space">    </span><span class="python1-reservedword">for</span><span class="python1-space"> </span><span class="python1-identifier">i</span><span class="python1-space"> </span><span class="python1-reservedword">in</span><span class="python1-space"> </span><span class="python1-nonreservedkeyword">range</span><span class="python1-symbol">(</span><span class="python1-nonreservedkeyword">len</span><span class="python1-symbol">(</span><span class="python1-identifier">arr</span><span class="python1-symbol">)):
-</span><span class="python1-space">        </span><span class="python1-reservedword">if</span><span class="python1-space"> </span><span class="python1-identifier">arr</span><span class="python1-symbol">[</span><span class="python1-identifier">i</span><span class="python1-symbol">]</span><span class="python1-space"> </span><span class="python1-symbol">==</span><span class="python1-space"> </span><span class="python1-identifier">target</span><span class="python1-symbol">:
-</span><span class="python1-space">            </span><span class="python1-reservedword">return</span><span class="python1-space"> </span><span class="python1-identifier">i</span><span class="python1-space">  
-    </span><span class="python1-reservedword">return</span><span class="python1-space"> </span><span class="python1-symbol">-</span><span class="python1-number">1</span><span class="python1-space">  
 
-</span><span class="python1-identifier">numbers</span><span class="python1-space"> </span><span class="python1-symbol">=</span><span class="python1-space"> </span><span class="python1-symbol">[</span><span class="python1-number">10</span><span class="python1-symbol">,</span><span class="python1-space"> </span><span class="python1-number">20</span><span class="python1-symbol">,</span><span class="python1-space"> </span><span class="python1-number">30</span><span class="python1-symbol">,</span><span class="python1-space"> </span><span class="python1-number">40</span><span class="python1-symbol">,</span><span class="python1-space"> </span><span class="python1-number">50</span><span class="python1-symbol">]
-</span><span class="python1-identifier">target</span><span class="python1-space"> </span><span class="python1-symbol">=</span><span class="python1-space"> </span><span class="python1-number">30
-</span><span class="python1-identifier">result</span><span class="python1-space"> </span><span class="python1-symbol">=</span><span class="python1-space"> </span><span class="python1-identifier">linear_search</span><span class="python1-symbol">(</span><span class="python1-identifier">numbers</span><span class="python1-symbol">,</span><span class="python1-space"> </span><span class="python1-identifier">target</span><span class="python1-symbol">)
-</span><span class="python1-reservedword">if</span><span class="python1-space"> </span><span class="python1-identifier">result</span><span class="python1-space"> </span><span class="python1-symbol">!=</span><span class="python1-space"> </span><span class="python1-symbol">-</span><span class="python1-number">1</span><span class="python1-symbol">:
-</span><span class="python1-space">    </span><span class="python1-reservedword">print</span><span class="python1-symbol">(</span><span class="python1-identifier">f</span><span class="python1-string">&quot;Element found at index {result}&quot;</span><span class="python1-symbol">)
-</span><span class="python1-reservedword">else</span><span class="python1-symbol">:
-</span><span class="python1-space">    </span><span class="python1-reservedword">print</span><span class="python1-symbol">(</span><span class="python1-string">&quot;Element not found&quot;</span><span class="python1-symbol">)
-</span></code></pre><!--EndFragment--></body>
+<div class="container">
+
+<h1>Interpolation Search vs Binary Search</h1>
+
+<button onclick="runProgram()">Run Analysis</button>
+
+<h2>Sample Search Result</h2>
+<pre id="output"></pre>
+
+<h2>Performance Analysis</h2>
+
+<table id="resultTable">
+<thead>
+<tr>
+<th>Size</th>
+<th>IS Time (ms)</th>
+<th>BS Time (ms)</th>
+<th>IS Comparisons</th>
+<th>BS Comparisons</th>
+</tr>
+</thead>
+
+<tbody></tbody>
+
+</table>
+
+</div>
+
+<script>
+
+function interpolationSearch(arr,target){
+
+    let low=0;
+    let high=arr.length-1;
+    let comparisons=0;
+
+    while(low<=high && target>=arr[low] && target<=arr[high]){
+
+        comparisons++;
+
+        if(low===high){
+            if(arr[low]===target)
+                return {index:low, comparisons:comparisons};
+            return {index:-1, comparisons:comparisons};
+        }
+
+        if(arr[high]===arr[low]) break;
+
+        let pos=low+Math.floor(
+            ((target-arr[low])*(high-low))/(arr[high]-arr[low])
+        );
+
+        if(arr[pos]===target)
+            return {index:pos, comparisons:comparisons};
+
+        else if(arr[pos]<target)
+            low=pos+1;
+
+        else
+            high=pos-1;
+    }
+
+    return {index:-1, comparisons:comparisons};
+}
+
+function binarySearch(arr,target){
+
+    let low=0;
+    let high=arr.length-1;
+    let comparisons=0;
+
+    while(low<=high){
+
+        comparisons++;
+
+        let mid=Math.floor((low+high)/2);
+
+        if(arr[mid]===target)
+            return {index:mid, comparisons:comparisons};
+
+        else if(arr[mid]<target)
+            low=mid+1;
+
+        else
+            high=mid-1;
+    }
+
+    return {index:-1, comparisons:comparisons};
+}
+
+function randomSample(max,size){
+
+    let set=new Set();
+
+    while(set.size<size){
+        set.add(Math.floor(Math.random()*max));
+    }
+
+    return [...set].sort((a,b)=>a-b);
+}
+
+function performanceAnalysis(){
+
+    const sizes=[1000,5000,10000,50000,100000];
+
+    const tbody=document.querySelector("#resultTable tbody");
+    tbody.innerHTML="";
+
+    sizes.forEach(size=>{
+
+        const arr=randomSample(size*10,size);
+
+        const target=arr[Math.floor(Math.random()*size)];
+
+        let start=performance.now();
+
+        let isResult;
+
+        for(let i=0;i<100;i++)
+            isResult=interpolationSearch(arr,target);
+
+        let isTime=(performance.now()-start)/100;
+
+        start=performance.now();
+
+        let bsResult;
+
+        for(let i=0;i<100;i++)
+            bsResult=binarySearch(arr,target);
+
+        let bsTime=(performance.now()-start)/100;
+
+        tbody.innerHTML+=`
+        <tr>
+        <td>${size}</td>
+        <td>${isTime.toFixed(4)}</td>
+        <td>${bsTime.toFixed(4)}</td>
+        <td>${isResult.comparisons}</td>
+        <td>${bsResult.comparisons}</td>
+        </tr>
+        `;
+    });
+
+}
+
+function runProgram(){
+
+    const arr=[2,5,10,15,23,35,48,60,75,90,105,120];
+
+    const target=35;
+
+    const result=interpolationSearch(arr,target);
+
+    document.getElementById("output").textContent=
+`Array: ${arr.join(", ")}
+
+Searching for: ${target}
+
+Found at index: ${result.index}
+
+Comparisons: ${result.comparisons}`;
+
+    performanceAnalysis();
+
+}
+
+</script>
+
+</body>
 </html>
